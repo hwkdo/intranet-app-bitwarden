@@ -8,6 +8,7 @@ use App\Models\Gvp;
 use Hwkdo\BitwardenLaravel\Contracts\BitwardenManagementApiInterface;
 use Hwkdo\BitwardenLaravel\Services\BitwardenVaultApiService;
 use Hwkdo\IntranetAppBitwarden\Support\BitwardenMemberEligibility;
+use Hwkdo\IntranetAppBitwarden\Support\BitwardenName;
 use RuntimeException;
 
 class GvpBitwardenProvisioningService
@@ -35,7 +36,7 @@ class GvpBitwardenProvisioningService
         }
 
         $groupResponse = $this->apiService->createGroup([
-            'name' => $gvp->bezeichnung,
+            'name' => BitwardenName::forGvp($gvp),
             'accessAll' => false,
             'collections' => [],
             'users' => [],

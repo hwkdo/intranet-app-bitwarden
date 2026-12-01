@@ -8,6 +8,7 @@ use App\Models\Gvp;
 use Hwkdo\BitwardenLaravel\Contracts\BitwardenManagementApiInterface;
 use Hwkdo\BitwardenLaravel\Services\BitwardenVaultApiService;
 use Hwkdo\BitwardenLaravel\Support\OrganizationMemberStatus;
+use Hwkdo\IntranetAppBitwarden\Support\BitwardenName;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -68,7 +69,7 @@ class GvpBitwardenCollectionAccessService
         $membersByEmail ??= $this->memberMapByEmail();
 
         return [
-            'name' => $gvp->bezeichnung,
+            'name' => BitwardenName::forGvp($gvp),
             'externalId' => 'gvp-'.$gvp->id,
             'groups' => $this->buildDirectCollectionGroups($gvp),
             'users' => $this->buildManageUsers($gvp, $membersByEmail),
@@ -83,7 +84,7 @@ class GvpBitwardenCollectionAccessService
         $membersByEmail ??= $this->memberMapByEmail();
 
         return [
-            'name' => $gvp->bezeichnung.' (Gesamt)',
+            'name' => BitwardenName::forGvp($gvp, BitwardenName::GESAMT_SUFFIX),
             'externalId' => 'gvp-'.$gvp->id.'-gesamt',
             'groups' => $this->buildGesamtCollectionGroups($gvp),
             'users' => $this->buildManageUsers($gvp, $membersByEmail),
